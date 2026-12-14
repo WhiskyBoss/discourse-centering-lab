@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>篇章向心理論實驗室 Discourse Centering Lab</title>
+<style>
+:root{--bg:#14161f;--panel:#1e2130;--panel2:#262a3d;--ink:#eceaf4;--mut:#a5a3bd;--acc:#e8b64c;--acc2:#6fc3df;--good:#7fd08a;--bad:#ef7d7d;--line:#383d57;--chip:#2e3350}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1100px 500px at 80% -10%,#2b2f4d 0,var(--bg) 55%);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+header{padding:26px 0 8px}
+.kicker{letter-spacing:.28em;font-size:.72rem;color:var(--acc);text-transform:uppercase}
+h1{margin:.25em 0 .15em;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.2}
+.sub{color:var(--mut);max-width:46em;margin:0}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:880px){.grid{grid-template-columns:5fr 7fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card h2{margin:0 0 10px;font-size:1.08rem}
+.card h2 .en{color:var(--mut);font-size:.8rem;font-weight:400;margin-left:.4em}
+label{font-size:.86rem;color:var(--mut);display:block;margin:12px 0 4px}
+textarea,select,input[type=text]{width:100%;background:#141726;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:.95rem}
+textarea{min-height:190px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.7}
+textarea:focus,select:focus{outline:2px solid var(--acc2);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{background:var(--acc);color:#221a05;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:7px 12px;font-size:.86rem}
+button.ghost:hover{border-color:var(--acc)}
+button:active{transform:translateY(1px)}
+.hint{font-size:.82rem;color:var(--mut)}
+code{background:#141726;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.86em}
+.utt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(20,23,38,.55)}
+.utt .head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.utt .txt{font-weight:700}
+.badge{font-size:.78rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.b-continue{background:#1d3a24;color:var(--good);border-color:#2f5c3a}
+.b-retain{background:#17303a;color:var(--acc2);border-color:#275263}
+.b-smooth{background:#3a3317;color:var(--acc);border-color:#5c5027}
+.b-rough,.b-break{background:#3d1e1e;color:var(--bad);border-color:#633030}
+.b-start,.b-establish{background:#2a2a3d;color:var(--mut)}
+.cf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.cf .lab{font-size:.8rem;color:var(--mut)}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:.86rem}
+.chip small{color:var(--mut);margin-left:4px}
+.chip.cb{background:var(--acc);color:#221a05;font-weight:700;border-color:var(--acc)}
+.chip.cb small{color:#5c4a12}
+.chip.cp{box-shadow:0 0 0 2px var(--acc2) inset}
+.meta{font-size:.85rem;color:var(--mut);margin-top:6px}
+.meta .viol{color:var(--bad);font-weight:700}
+.meta .okrule{color:var(--good)}
+.score{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.score .big{font-size:2.4rem;font-weight:800;color:var(--acc);line-height:1}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+tr.best td{background:rgba(232,182,76,.09)}
+canvas{width:100%;height:150px;display:block;background:#141726;border:1px solid var(--line);border-radius:10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc2)}
+footer{margin-top:26px;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
+.err{color:var(--bad);font-size:.88rem;min-height:1.4em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">Discourse Centering Lab · 798</div>
+<h1>篇章向心理論實驗室</h1>
+<p class="sub">實作 Grosz、Joshi 與 Weinstein 的 Centering Theory：逐句追蹤前向中心 Cf、後向中心 Cb 與優先中心 Cp，依轉移類型（Continue / Retain / Smooth Shift / Rough Shift）評分連貫性，並以轉移成本 + 代詞規則對歧義代詞做消解排序。</p>
+</header>
+
+<div class="grid">
+<section class="card" aria-label="輸入篇章">
+<h2>篇章輸入<span class="en">Discourse input</span></h2>
+<div class="row" id="presets"></div>
+<label for="input">每行一句；提及（mention）以 <code>;</code> 分隔，格式 <code>文字|實體|角色|形式</code>。角色：subj / iobj / obj / obl / poss / other；形式：name / np / pron / zero / dem。實體填 <code>?</code> 表示歧義代詞（形式可寫 <code>pron:男</code> 限定性別）；以 <code>@實體=男</code> 開頭的行登記實體性別。</label>
+<textarea id="input" spellcheck="false"></textarea>
+<label for="scheme">Cf 排序規則（salience ranking）</label>
+<select id="scheme">
+<option value="gf">語法功能：主語 &gt; 間接受詞 &gt; 直接受詞 &gt; 旁格 &gt; 領屬 &gt; 其他</option>
+<option value="classic">經典簡化：主語 &gt; 受詞 &gt; 其他（Grosz et al.）</option>
+<option value="linear">線性順序：依提及出現先後</option>
+</select>
+<label for="costs">轉移成本權重</label>
+<select id="costs">
+<option value="std">標準：Continue 0 / Retain 1 / Smooth 2 / Rough 3</option>
+<option value="steep">陡峭：Continue 0 / Retain 1 / Smooth 3 / Rough 6</option>
+<option value="flat">平緩：Continue 0 / Retain 1 / Smooth 1.5 / Rough 2</option>
+</select>
+<div class="row" style="margin-top:14px">
+<button id="analyze">分析篇章</button>
+<button class="ghost" id="shuffle">隨機打亂句序（對照組）</button>
+</div>
+<p class="err" id="err" role="alert"></p>
+<details>
+<summary>理論速記（教學模型）</summary>
+<p class="hint">Cf(U) 是句中實體依顯著性排序的清單；Cp 是 Cf 之首。Cb(U<sub>n</sub>) 是 Cf(U<sub>n−1</sub>) 中排名最高、且在 U<sub>n</sub> 再次被實現的實體。轉移由「Cb 是否延續」×「Cb 是否等於 Cp」決定。代詞規則：若 Cf(U<sub>n−1</sub>) 中任一實體在 U<sub>n</sub> 以代詞實現，則 Cb(U<sub>n</sub>) 也必須以代詞實現。本頁為教學示意模型：實體身分與角色由使用者標註，未做自動指代解析；成本權重為常見的序位編碼，非原論文的數值。</p>
+</details>
+</section>
+
+<section class="card" aria-label="分析結果">
+<h2>連貫性分析<span class="en">Coherence analysis</span></h2>
+<div class="score">
+<div><div class="big" id="score">–</div><div class="hint">連貫性分數（0–100）</div></div>
+<div><div class="big" id="avgcost" style="color:var(--acc2)">–</div><div class="hint">平均轉移成本</div></div>
+<div><div class="big" id="viol" style="color:var(--bad)">–</div><div class="hint">代詞規則違反次數</div></div>
+</div>
+<div id="results"></div>
+<h2 style="margin-top:18px">逐句轉移成本</h2>
+<canvas id="chart" width="640" height="150" aria-label="轉移成本長條圖"></canvas>
+<div class="legend">
+<span><span class="sw" style="background:var(--acc)"></span>Cb（後向中心）</span>
+<span><span class="sw" style="background:transparent;box-shadow:0 0 0 2px var(--acc2) inset"></span>Cp（優先中心）</span>
+<span>成本越低，讀者維持注意焦點的負擔越小。</span>
+</div>
+</section>
+</div>
+
+<section class="card" style="margin-top:16px" aria-label="代詞消解">
+<h2>代詞消解排序<span class="en">Pronoun resolution ranking</span></h2>
+<p class="hint">當句中出現實體為 <code>?</code> 的歧義代詞時，系統枚舉前一句 Cf 中的候選先行詞（依性別登記過濾），逐一計算 Cb、轉移類型、代詞規則與顯著性罰分，依總成本排序；分析時自動採用最佳解並繼續追蹤後續句子。下表顯示第一個歧義句的全部候選詮釋。</p>
+<div id="interp"><p class="hint">目前篇章沒有歧義代詞（實體為 ? 的提及）。試試「代詞歧義」預設。</p></div>
+</section>
+
+<footer>
+<p>免責聲明：本網站為非營利教育用途的教學示意工具，Centering Theory 的實作經簡化（實體與語法角色需人工標註、成本為序位編碼），分析結果不代表任何學術定論，僅供學習與實驗。</p>
+</footer>
+</div>
+<script>
+'use strict';
+/* ===== Centering Theory core ===== */
+var ROLE_RANK={
+ gf:{subj:0,iobj:1,obj:2,obl:3,poss:4,other:5},
+ classic:{subj:0,obj:1,iobj:1,obl:2,poss:2,other:2},
+ linear:{subj:0,iobj:0,obj:0,obl:0,poss:0,other:0}
+};
+var COST_SETS={
+ std:{continue:0,retain:1,smooth:2,rough:3,break:3,establish:1,start:0},
+ steep:{continue:0,retain:1,smooth:3,rough:6,break:6,establish:1,start:0},
+ flat:{continue:0,retain:1,smooth:1.5,rough:2,break:2,establish:1,start:0}
+};
+var TRANSITION_ZH={continue:'Continue 延續',retain:'Retain 保留',smooth:'Smooth Shift 平順轉移',rough:'Rough Shift 粗糙轉移',break:'無中心（斷裂）',establish:'建立中心',start:'起始句'};
+var PRONOUN_FORMS={pron:1,zero:1};
+
+function rankCf(mentions,scheme){
+ scheme=scheme||'gf';
+ var ranks=ROLE_RANK[scheme]||ROLE_RANK.gf;
+ var best={}; /* entity -> best (lowest-rank) mention, first occurrence wins ties */
+ mentions.forEach(function(m,i){
+  if(!m||!m.entity||m.entity==='?')return;
+  var r=(ranks[m.role]!=null?ranks[m.role]:5);
+  if(!best[m.entity]||r<best[m.entity].rank)
+   best[m.entity]={entity:m.entity,role:m.role,form:m.form,text:m.text,rank:r,order:i};
+ });
+ return Object.keys(best).map(function(k){return best[k];})
+  .sort(function(a,b){return a.rank-b.rank||a.order-b.order;});
+}
+function computeCb(prevCf,mentions){
+ if(!prevCf||!prevCf.length)return null;
+ var realized={};
+ mentions.forEach(function(m){if(m&&m.entity&&m.entity!=='?')realized[m.entity]=1;});
+ for(var i=0;i<prevCf.length;i++)if(realized[prevCf[i].entity])return prevCf[i].entity;
+ return null;
+}
+function classifyTransition(prevCb,cb,cp,isFirst){
+ if(isFirst)return 'start';
+ if(cb==null)return 'break';
+ if(prevCb==null)return 'establish';
+ if(cb===prevCb)return cb===cp?'continue':'retain';
+ return cb===cp?'smooth':'rough';
+}
+function pronounRule(prevCf,mentions,cb){
+ /* If any Cf(U_{n-1}) entity is realized as a pronoun in U_n, Cb(U_n) must be a pronoun too. */
+ if(!prevCf||cb==null)return{applies:false,violated:false};
+ var prevSet={};prevCf.forEach(function(e){prevSet[e.entity]=1;});
+ var anyPron=false,cbPron=false;
+ mentions.forEach(function(m){
+  if(!m||!prevSet[m.entity])return;
+  if(PRONOUN_FORMS[m.form]){anyPron=true;if(m.entity===cb)cbPron=true;}
+ });
+ return{applies:anyPron,violated:anyPron&&!cbPron};
+}
+function cartesian(lists){
+ return lists.reduce(function(acc,list){
+  var out=[];acc.forEach(function(a){list.forEach(function(v){out.push(a.concat([v]));});});return out;
+ },[[]]);
+}
+/* Enumerate antecedent assignments for '?' mentions in one utterance and rank by cost. */
+function interpretations(prevCf,prevCb,mentions,opts){
+ opts=opts||{};
+ var scheme=opts.scheme||'gf',costs=COST_SETS[opts.costs||'std']||COST_SETS.std;
+ var registry=opts.registry||{};
+ var amb=[];mentions.forEach(function(m,i){if(m.entity==='?')amb.push(i);});
+ if(!amb.length)return[];
+ var candLists=amb.map(function(idx){
+  var g=mentions[idx].gender;
+  return prevCf.filter(function(e){
+   if(!g)return true;
+   var eg=registry[e.entity];
+   return !eg||eg===g;
+  }).map(function(e){return e.entity;});
+ });
+ if(candLists.some(function(l){return !l.length;}))return[];
+ return cartesian(candLists).map(function(assign){
+  var resolved=mentions.map(function(m,i){
+   var k=amb.indexOf(i);
+   return k>=0?{text:m.text,entity:assign[k],role:m.role,form:m.form}:m;
+  });
+  var cf=rankCf(resolved,scheme);
+  var cp=cf.length?cf[0].entity:null;
+  var cb=computeCb(prevCf,resolved);
+  var tr=classifyTransition(prevCb,cb,cp,false);
+  var rule=pronounRule(prevCf,resolved,cb);
+  var salience=0;
+  assign.forEach(function(ent){
+   var pos=prevCf.map(function(e){return e.entity;}).indexOf(ent);
+   salience+=0.1*Math.max(0,pos);
+  });
+  var cost=costs[tr]+(rule.violated?4:0)+salience;
+  return{assignment:assign.slice(),resolved:resolved,cf:cf,cp:cp,cb:cb,transition:tr,
+   pronounViolation:rule.violated,saliencePenalty:salience,cost:cost};
+ }).sort(function(a,b){return a.cost-b.cost;});
+}
+function analyzeDiscourse(utterances,opts){
+ opts=opts||{};
+ var scheme=opts.scheme||'gf',costs=COST_SETS[opts.costs||'std']||COST_SETS.std;
+ var rows=[],prevCf=null,prevCb=null,totalCost=0,violations=0,firstAmbiguous=null;
+ utterances.forEach(function(u,i){
+  var mentions=u.mentions||u;
+  var interps=[];
+  var hasAmb=mentions.some(function(m){return m.entity==='?';});
+  if(hasAmb&&prevCf){
+   interps=interpretations(prevCf,prevCb,mentions,opts);
+   if(interps.length){
+    mentions=interps[0].resolved;
+    if(!firstAmbiguous)firstAmbiguous={index:i,interpretations:interps};
+   }
+  }
+  var cf=rankCf(mentions,scheme);
+  var cp=cf.length?cf[0].entity:null;
+  var cb=i===0?null:computeCb(prevCf,mentions);
+  var tr=classifyTransition(prevCb,cb,cp,i===0);
+  var rule=i===0?{applies:false,violated:false}:pronounRule(prevCf,mentions,cb);
+  var cost=i===0?0:costs[tr]+(rule.violated?4:0);
+  if(i>0){totalCost+=cost;if(rule.violated)violations++;}
+  rows.push({index:i,text:u.text||'',mentions:mentions,cf:cf,cp:cp,cb:cb,
+   transition:tr,cost:cost,pronounRule:rule,interpretations:interps});
+  prevCf=cf;prevCb=cb;
+ });
+ var n=Math.max(0,utterances.length-1);
+ var avg=n?totalCost/n:0;
+ var score=utterances.length<2?100:Math.max(0,Math.min(100,Math.round(100-25*avg)));
+ return{rows:rows,totalCost:totalCost,avgCost:avg,score:score,violations:violations,firstAmbiguous:firstAmbiguous};
+}
+/* ===== DSL parsing ===== */
+function parseDiscourse(text){
+ var registry={},utterances=[];
+ String(text||'').split(/\n/).forEach(function(line){
+  line=line.trim();
+  if(!line)return;
+  if(line.charAt(0)==='@'){
+   line.slice(1).split(/[\s,，]+/).forEach(function(pair){
+    var p=pair.replace(/^@+/,'').split('=');if(p.length===2&&p[0])registry[p[0].trim()]=p[1].trim();
+   });
+   return;
+  }
+  var mentions=line.split(/[;；]/).map(function(part){
+   var f=part.split('|').map(function(s){return s.trim();});
+   if(!f[0])return null;
+   var form=f[3]||'np',gender=null;
+   if(form.indexOf(':')>=0){var sp=form.split(':');form=sp[0];gender=sp[1];}
+   return{text:f[0],entity:f[1]||f[0],role:(f[2]||'other').toLowerCase(),form:form.toLowerCase(),gender:gender};
+  }).filter(Boolean);
+  if(mentions.length)utterances.push({text:mentions.map(function(m){return m.text;}).join(' '),mentions:mentions});
+ });
+ return{utterances:utterances,registry:registry};
+}
+var PRESETS=[
+ {name:'經典延續',text:'@小明=男 @小華=女\n小明|小明|subj|name ; 車|車|obj|np\n他|小明|subj|pron ; 速度|速度|obj|np\n他|小明|subj|pron ; 小華|小華|obj|name\n她|小華|subj|pron ; 小明|小明|obj|name\n他|小明|subj|pron ; 笑容|笑容|obj|np'},
+ {name:'代詞歧義',text:'@小明=男 @阿哲=男 @小華=女\n小明|小明|subj|name ; 阿哲|阿哲|obj|name ; 小華|小華|obl|name\n他|?|subj|pron:男 ; 獎盃|獎盃|obj|np\n他|?|subj|pron:男 ; 小華|小華|obj|name'},
+ {name:'粗糙轉移',text:'@小明=男 @小華=女\n小明|小明|subj|name ; 論文|論文|obj|np\n他|小明|subj|pron ; 資料|資料|obj|np\n小華|小華|subj|name ; 他|小明|obj|pron\n她|小華|subj|pron ; 論文|論文|obj|np'},
+ {name:'代詞規則違反',text:'@小明=男 @小華=女\n小明|小明|subj|name ; 小華|小華|obj|name\n小明|小明|subj|name ; 她|小華|obj|pron\n他|小明|subj|pron ; 書|書|obj|np'},
+ {name:'斷裂篇章',text:'小明|小明|subj|name ; 車|車|obj|np\n天氣|天氣|subj|np ; 雨|雨|obj|np\n股票|股票|subj|np ; 市場|市場|obj|np\n貓|貓|subj|np ; 魚|魚|obj|np'}
+];
+/* ===== UI ===== */
+var state={result:null,parsed:null};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function drawChart(rows){
+ var cv=document.getElementById('chart');if(!cv)return;
+ var ctx=null;try{ctx=cv.getContext&&cv.getContext('2d');}catch(e){ctx=null;}
+ if(!ctx)return;
+ var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ var data=rows.slice(1);if(!data.length)return;
+ var max=Math.max.apply(null,data.map(function(r){return r.cost;}).concat([3]));
+ var bw=Math.min(72,(W-40)/data.length),gap=(W-40)/data.length;
+ var colors={continue:'#7fd08a',retain:'#6fc3df',smooth:'#e8b64c',rough:'#ef7d7d',break:'#ef7d7d',establish:'#a5a3bd'};
+ ctx.font='12px sans-serif';ctx.textAlign='center';
+ data.forEach(function(r,i){
+  var h=(H-46)*(r.cost/max),x=20+i*gap+(gap-bw)/2,y=H-26-h;
+  ctx.fillStyle=colors[r.transition]||'#a5a3bd';
+  ctx.fillRect(x,y,bw,Math.max(2,h));
+  ctx.fillStyle='#eceaf4';ctx.fillText(String(Math.round(r.cost*10)/10),x+bw/2,y-5);
+  ctx.fillStyle='#a5a3bd';ctx.fillText('U'+(r.index+1),x+bw/2,H-8);
+ });
+}
+function render(){
+ var input=document.getElementById('input').value;
+ var parsed=parseDiscourse(input);
+ var err=document.getElementById('err');
+ if(parsed.utterances.length<1){err.textContent='請至少輸入一句（每行一句）。';return;}
+ err.textContent='';
+ var opts={scheme:document.getElementById('scheme').value,
+  costs:document.getElementById('costs').value,registry:parsed.registry};
+ var res=analyzeDiscourse(parsed.utterances,opts);
+ state.result=res;state.parsed=parsed;
+ document.getElementById('score').textContent=res.score;
+ document.getElementById('avgcost').textContent=res.avgCost.toFixed(2);
+ document.getElementById('viol').textContent=res.violations;
+ document.getElementById('results').innerHTML=res.rows.map(function(r){
+  var chips=r.cf.map(function(e){
+   var cls='chip'+(e.entity===r.cb?' cb':'')+(e.entity===r.cp?' cp':'');
+   return '<span class="'+cls+'">'+esc(e.entity)+'<small>'+esc(e.role)+'·'+esc(e.form)+'</small></span>';
+  }).join('<span aria-hidden="true">›</span>');
+  var rule=r.index===0?'':(r.pronounRule.violated
+   ?' · <span class="viol">違反代詞規則</span>'
+   :(r.pronounRule.applies?' · <span class="okrule">代詞規則 ✓</span>':' · 代詞規則不適用'));
+  return '<div class="utt"><div class="head"><span class="txt">U'+(r.index+1)+'　'+esc(r.text)+'</span>'
+   +'<span class="badge b-'+r.transition+'">'+TRANSITION_ZH[r.transition]+(r.index?' · 成本 '+r.cost:'')+'</span></div>'
+   +'<div class="cf"><span class="lab">Cf：</span>'+(chips||'<span class="hint">（空）</span>')+'</div>'
+   +'<div class="meta">Cb：<b>'+esc(r.cb||'—')+'</b>　Cp：<b>'+esc(r.cp||'—')+'</b>'+rule+'</div></div>';
+ }).join('');
+ drawChart(res.rows);
+ var box=document.getElementById('interp');
+ if(res.firstAmbiguous){
+  var fa=res.firstAmbiguous;
+  box.innerHTML='<p class="hint">U'+(fa.index+1)+' 的候選詮釋（依總成本排序，最佳解已採用）：</p><table><thead><tr><th>#</th><th>先行詞</th><th>Cb</th><th>轉移</th><th>代詞規則</th><th>總成本</th></tr></thead><tbody>'
+   +fa.interpretations.map(function(it,i){
+     return '<tr'+(i===0?' class="best"':'')+'><td>'+(i+1)+'</td><td>'+esc(it.assignment.join('、'))+'</td><td>'+esc(it.cb||'—')
+      +'</td><td>'+TRANSITION_ZH[it.transition]+'</td><td>'+(it.pronounViolation?'<span class="viol">違反</span>':'✓')
+      +'</td><td>'+it.cost.toFixed(2)+'</td></tr>';
+    }).join('')+'</tbody></table>';
+ }else{
+  box.innerHTML='<p class="hint">目前篇章沒有歧義代詞（實體為 ? 的提及）。試試「代詞歧義」預設。</p>';
+ }
+}
+function init(){
+ var presets=document.getElementById('presets');
+ PRESETS.forEach(function(p,i){
+  var b=document.createElement('button');b.className='ghost';b.textContent=p.name;
+  b.addEventListener('click',function(){document.getElementById('input').value=p.text;render();});
+  presets.appendChild(b);
+ });
+ document.getElementById('input').value=PRESETS[1].text;
+ document.getElementById('analyze').addEventListener('click',render);
+ document.getElementById('scheme').addEventListener('change',render);
+ document.getElementById('costs').addEventListener('change',render);
+ document.getElementById('shuffle').addEventListener('click',function(){
+  var lines=document.getElementById('input').value.split(/\n/);
+  var head=lines.filter(function(l){return l.trim().charAt(0)==='@';});
+  var body=lines.filter(function(l){return l.trim()&&l.trim().charAt(0)!=='@';});
+  for(var i=body.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=body[i];body[i]=body[j];body[j]=t;}
+  document.getElementById('input').value=head.concat(body).join('\n');render();
+ });
+ render();
+}
+window.__app={rankCf:rankCf,computeCb:computeCb,classifyTransition:classifyTransition,
+ pronounRule:pronounRule,interpretations:interpretations,analyzeDiscourse:analyzeDiscourse,
+ parseDiscourse:parseDiscourse,PRESETS:PRESETS,COST_SETS:COST_SETS,TRANSITION_ZH:TRANSITION_ZH,state:state};
+init(); /* script sits at end of body: DOM above is parsed */
+</script>
+</body>
+</html>
